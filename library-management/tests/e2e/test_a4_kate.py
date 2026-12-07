@@ -5,7 +5,7 @@ def test_member_deletion_persists_after_reload(page):
     confirms a deleted member will stay deleted after page is reloaded
     """
     # open page
-    page.goto("http://127.0.0.1:5000/ui/members")
+    page.goto("http://localhost:5000/ui/members")
 
     # enter member info
     page.get_by_label("Name").fill("Alice Smith")
@@ -29,7 +29,7 @@ def test_cannot_register_member_with_invalid_email(page):
     confirms form does not process an attempt to register a member with an invalid email address
     """
     # open page
-    page.goto("http://127.0.0.1:5000/ui/members")
+    page.goto("http://localhost:5000/ui/members")
     
     # enter member info including invalid email address
     page.get_by_label("Name").fill("Alice Smith")
